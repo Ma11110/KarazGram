@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=KarazGram Desktop
+Comment=Desktop version of KarazGram - ToS breaking Telegram client
+TryExec=KarazGram
+Exec=env DESKTOPINTEGRATION=1 KarazGram -- %U
+Icon=com.ayugram.desktop
+Terminal=false
+StartupWMClass=KarazGram
+Type=Application
+Categories=Chat;Network;InstantMessaging;Qt;
+MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;x-scheme-handler/ton;
+Keywords=tg;chat;im;messaging;messenger;sms;telegram;tdesktop;
+Actions=quit;
+DBusActivatable=true
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
+X-GNOME-SingleWindow=true
+
+[Desktop Action quit]
+Exec=KarazGram -quit
+Name=Quit KarazGram
+Icon=application-exit

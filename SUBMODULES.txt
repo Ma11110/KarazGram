@@ -1,0 +1,158 @@
+ 87f9d768866548b5b86e72be66c60c5abd4d9b37 Telegram/ThirdParty/GSL (87f9d76)
+ 720f62bddb7226106071d4728c292cb1df519ceb Telegram/ThirdParty/QR (720f62b)
+ b86af81982860c96295a7e95e4c60cb335615cef Telegram/ThirdParty/TooManyCooks (b86af81)
+ b48dc46512566f5a2d41118c8c1116c4f96dc661 Telegram/ThirdParty/cld3 (heads/master)
+ 292eff8bd8ee230a7df1d6a1c00c4ea0eb2f0362 Telegram/ThirdParty/expected (292eff8)
+ 0285a5d18367d8f3af80dab7e4819d5555982340 Telegram/ThirdParty/fcitx5-qt (0285a5d)
+ 9b3e6f9ab59d1fe4d9de73d3bf0fed7789f921c5 Telegram/ThirdParty/hime (9b3e6f9)
+ a698d8b53cab3507d1d619d5fa08a88777abe50b Telegram/ThirdParty/hunspell (a698d8b)
+ 19b95cd96ca7d81e392661b463dbf55b3c7a9e79 Telegram/ThirdParty/kcoreaddons (19b95cd)
+ f68108cfa85fdfeb769716ee237afc39f2f1be3b Telegram/ThirdParty/kimageformats (f68108c)
+ 170bee2b82cdb7b2ed25af301f62cb6efdd40ec1 Telegram/ThirdParty/libcbor (170bee2)
+ 46111c61a9f49b7a9886127e679d4317478fab1c Telegram/ThirdParty/libcbor/doxygen-theme (heads/master)
+ b974e7cf2ee7392134cc12c08b76a068cf250dd8 Telegram/ThirdParty/libfido2 (b974e7c)
+ 94640c63c20eacdf70e37e23198d9ab53c802ebd Telegram/ThirdParty/libprisma (heads/master)
+ 5ff839680134437dbf4678f3d0c7b371d84f4964 Telegram/ThirdParty/lz4 (5ff8396)
+ 498ec7ffab3ac140c2469638a14451788f03e798 Telegram/ThirdParty/nimf (498ec7f)
+ a0d05eaabffd719627c9e7304604d60af04acb32 Telegram/ThirdParty/nova-safe (a0d05ea)
+-d53ebc8b1931d9f1541e43d59650776e4b766248 Telegram/ThirdParty/nova-safe/tests/test262
+ 5ba39112d2eafbb3c851a16a537f29b445022998 Telegram/ThirdParty/range-v3 (5ba3911)
+ 2dae74bb693e42d850fb0adcc9045c5b71fbdeae Telegram/ThirdParty/range-v3/doc/gh-pages (2dae74b)
+ 26bf14d04fa354b942fc62551ad94395e399876e Telegram/ThirdParty/tgcalls (26bf14d)
+ 7716f61d092ffeeae66565481c45456bd4688825 Telegram/ThirdParty/twidget (7716f61)
+ 622dab155695d26588189033b751e893fe0b8318 Telegram/ThirdParty/widget-sandbox (622dab1)
+ fbc91d85432b967d5ad112308e6c752f7b5a9417 Telegram/ThirdParty/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs (fbc91d8)
+-5ef1e5723be95296f36afb0386676fed0205869c Telegram/ThirdParty/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/test262
+ 23a76c392170dbbd26230f85ef56c3a57e52b857 Telegram/ThirdParty/xdg-desktop-portal (23a76c3)
+ c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0 Telegram/ThirdParty/xxHash (c87183a)
+ ab51000506afc1a450557a3608646bc04ba951fa Telegram/ThirdParty/zxcvbn (ab51000)
+ 5e15802022d6bc4a778904904b468f0dcf3baa38 Telegram/codegen (heads/master-codegen)
+ 5c5c2415893b1b5be9689b395414e0d3f6b51138 Telegram/lib_base (5c5c241)
+ de724667d7bdfbf906f78fc405af1ee9f7723d49 Telegram/lib_crl (de72466)
+ 62f9a5f47e329abdd6bbc7754b4784dfd952a688 Telegram/lib_icu (heads/main)
+ 4b1e7c89e79aaae3ffd010acbf93d40cb38b067f Telegram/lib_lottie (heads/master)
+ 6fdf60461444ba150e13ac36009c0ffce72c4c83 Telegram/lib_qr (heads/master)
+ 11b92f816e99bbe085641a61a6db917e49bdd22c Telegram/lib_rpl (heads/master)
+ 05f135f23546fc0ffa9453e39782463a3607c2b2 Telegram/lib_spellcheck (05f135f)
+ 2711d80b90b662434be744017313ef3b9377f8b2 Telegram/lib_storage (2711d80)
+ eb38efe1447ae02883f9619ec899b4fe21309b95 Telegram/lib_tl (heads/master-tl)
+ b23983df9dd87b6993afdcefb48daf890beb545e Telegram/lib_translate (heads/master)
+ f8575be0fc458cd7d70161c74c34070af7286754 Telegram/lib_ui (heads/master-ui)
+ 02b424229c2a77e77a6dfe8a6ae9d21c8c57cbe2 Telegram/lib_webrtc (02b4242)
+ 5087e16ca4e3ba35f92853ce40bdc4f6075806ce Telegram/lib_webview (5087e16)
+ 1a83ea88ff3efcbad4cb6dd723126e8ebe7c1879 cmake (1a83ea8)
+-47cf94f83b54cda59018135601e19d7fb0c77776 cmake/external/glib/cppgir
+[submodule "Telegram/ThirdParty/GSL"]
+	path = Telegram/ThirdParty/GSL
+	url = https://github.com/Microsoft/GSL.git
+[submodule "Telegram/ThirdParty/xxHash"]
+	path = Telegram/ThirdParty/xxHash
+	url = https://github.com/Cyan4973/xxHash.git
+[submodule "Telegram/ThirdParty/lz4"]
+	path = Telegram/ThirdParty/lz4
+	url = https://github.com/lz4/lz4.git
+[submodule "Telegram/lib_crl"]
+	path = Telegram/lib_crl
+	url = https://github.com/desktop-app/lib_crl.git
+[submodule "Telegram/lib_rpl"]
+	path = Telegram/lib_rpl
+	url = https://github.com/desktop-app/lib_rpl.git
+[submodule "Telegram/lib_base"]
+	path = Telegram/lib_base
+	url = https://github.com/desktop-app/lib_base.git
+[submodule "Telegram/codegen"]
+	path = Telegram/codegen
+	url = https://github.com/AyuGram/codegen.git
+[submodule "Telegram/lib_ui"]
+	path = Telegram/lib_ui
+	url = https://github.com/AyuGram/lib_ui.git
+[submodule "Telegram/lib_lottie"]
+	path = Telegram/lib_lottie
+	url = https://github.com/desktop-app/lib_lottie.git
+[submodule "Telegram/lib_tl"]
+	path = Telegram/lib_tl
+	url = https://github.com/AyuGram/lib_tl.git
+[submodule "Telegram/lib_spellcheck"]
+	path = Telegram/lib_spellcheck
+	url = https://github.com/desktop-app/lib_spellcheck
+[submodule "Telegram/lib_storage"]
+	path = Telegram/lib_storage
+	url = https://github.com/desktop-app/lib_storage.git
+[submodule "cmake"]
+	path = cmake
+	url = https://github.com/desktop-app/cmake_helpers.git
+[submodule "Telegram/ThirdParty/expected"]
+	path = Telegram/ThirdParty/expected
+	url = https://github.com/TartanLlama/expected
+[submodule "Telegram/ThirdParty/QR"]
+	path = Telegram/ThirdParty/QR
+	url = https://github.com/nayuki/QR-Code-generator
+[submodule "Telegram/lib_qr"]
+	path = Telegram/lib_qr
+	url = https://github.com/desktop-app/lib_qr.git
+[submodule "Telegram/ThirdParty/hunspell"]
+	path = Telegram/ThirdParty/hunspell
+	url = https://github.com/hunspell/hunspell
+[submodule "Telegram/ThirdParty/range-v3"]
+	path = Telegram/ThirdParty/range-v3
+	url = https://github.com/ericniebler/range-v3.git
+[submodule "Telegram/ThirdParty/nimf"]
+	path = Telegram/ThirdParty/nimf
+	url = https://github.com/hamonikr/nimf.git
+[submodule "Telegram/ThirdParty/hime"]
+	path = Telegram/ThirdParty/hime
+	url = https://github.com/hime-ime/hime.git
+[submodule "Telegram/ThirdParty/fcitx5-qt"]
+	path = Telegram/ThirdParty/fcitx5-qt
+	url = https://github.com/fcitx/fcitx5-qt.git
+[submodule "Telegram/lib_webrtc"]
+	path = Telegram/lib_webrtc
+	url = https://github.com/desktop-app/lib_webrtc.git
+[submodule "Telegram/ThirdParty/tgcalls"]
+	path = Telegram/ThirdParty/tgcalls
+	url = https://github.com/TelegramMessenger/tgcalls.git
+[submodule "Telegram/lib_webview"]
+	path = Telegram/lib_webview
+	url = https://github.com/desktop-app/lib_webview.git
+[submodule "Telegram/ThirdParty/kimageformats"]
+	path = Telegram/ThirdParty/kimageformats
+	url = https://github.com/KDE/kimageformats.git
+[submodule "Telegram/ThirdParty/kcoreaddons"]
+	path = Telegram/ThirdParty/kcoreaddons
+	url = https://github.com/KDE/kcoreaddons.git
+[submodule "Telegram/ThirdParty/cld3"]
+	path = Telegram/ThirdParty/cld3
+	url = https://github.com/google/cld3.git
+[submodule "Telegram/ThirdParty/libprisma"]
+	path = Telegram/ThirdParty/libprisma
+	url = https://github.com/desktop-app/libprisma.git
+[submodule "Telegram/ThirdParty/xdg-desktop-portal"]
+	path = Telegram/ThirdParty/xdg-desktop-portal
+	url = https://github.com/flatpak/xdg-desktop-portal.git
+[submodule "Telegram/lib_translate"]
+	path = Telegram/lib_translate
+	url = https://github.com/desktop-app/lib_translate
+[submodule "Telegram/lib_icu"]
+	path = Telegram/lib_icu
+	url = https://github.com/AyuGram/lib_icu.git
+[submodule "Telegram/ThirdParty/TooManyCooks"]
+	path = Telegram/ThirdParty/TooManyCooks
+	url = https://github.com/tzcnt/TooManyCooks.git
+[submodule "Telegram/ThirdParty/libcbor"]
+	path = Telegram/ThirdParty/libcbor
+	url = https://github.com/PJK/libcbor.git
+[submodule "Telegram/ThirdParty/libfido2"]
+	path = Telegram/ThirdParty/libfido2
+	url = https://github.com/Yubico/libfido2.git
+[submodule "Telegram/ThirdParty/zxcvbn"]
+	path = Telegram/ThirdParty/zxcvbn
+	url = https://github.com/tsyrogit/zxcvbn-c.git
+[submodule "Telegram/ThirdParty/twidget"]
+	path = Telegram/ThirdParty/twidget
+	url = https://github.com/TelegramMessenger/twidget.git
+[submodule "Telegram/ThirdParty/widget-sandbox"]
+	path = Telegram/ThirdParty/widget-sandbox
+	url = https://github.com/TelegramMessenger/widget-sandbox.git
+[submodule "Telegram/ThirdParty/nova-safe"]
+	path = Telegram/ThirdParty/nova-safe
+	url = https://github.com/TelegramMessenger/nova-safe.git
