@@ -95,6 +95,7 @@ jobs:
         timeout-minutes: 270
         run: |
           set CARGO_INCREMENTAL=0
+          set SKIP_DUMPSYMS=1
           call %TBUILD%\KarazGram\Telegram\build\prepare\win.bat silent
 
       - name: Shrink libraries before caching
