@@ -60,7 +60,7 @@ jobs:
           sed -i '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/${_Zi}//' "$PROGRAMFILES"/CMake/share/cmake*/Modules/Platform/Windows-MSVC.cmake
           # Point the About box source links at this repository (GPL source offer).
           sed -i "s#https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE#https://github.com/$GITHUB_REPOSITORY/blob/HEAD/LICENSE#; s#\"https://github.com/AyuGram/AyuGramDesktop\")),#\"https://github.com/$GITHUB_REPOSITORY\")),#" "$TBUILD/KarazGram/Telegram/SourceFiles/boxes/about_box.cpp"
-                    echo "CACHE_KEY=v144-1" >> "$GITHUB_ENV"
+          echo "CACHE_KEY=2c1ca72b3f8971b3-v144" >> "$GITHUB_ENV"
 
       - name: MSVC environment
         uses: Eden-CI/msvc-dev-cmd@1bd71f95d6f3d1b2b3395b335cc63bcdc90cf223
