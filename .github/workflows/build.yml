@@ -23,6 +23,7 @@ jobs:
     env:
       TDESKTOP_API_ID: ${{ secrets.TDESKTOP_API_ID }}
       TDESKTOP_API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
+      SKIP_DUMPSYMS: '1'
 
     steps:
       - name: Check API credentials
@@ -37,6 +38,8 @@ jobs:
         shell: pwsh
         run: |
           Remove-Item "C:\Android","C:\Miniconda","C:\msys64","C:\ghcup","C:\vcpkg","C:\Program Files\dotnet","C:\Program Files\LLVM","C:\hostedtoolcache\windows\Java_*","C:\hostedtoolcache\windows\go" -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item "C:\Program Files\Microsoft SQL Server","C:\Program Files (x86)\Android","C:\Program Files\PowerShell\Modules\Az*","C:\Julia*","C:\tools\*" -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item "C:\Users\runneradmin\.rustup","C:\Users\runneradmin\.cargo","C:\Strawberry","C:\Program Files\MongoDB","C:\Program Files\PostgreSQL","C:\Program Files\MySQL","C:\Program Files\Mercurial","C:\Program Files (x86)\Google","C:\Program Files\Google","C:\hostedtoolcache\windows\Ruby","C:\hostedtoolcache\windows\node","C:\hostedtoolcache\windows\PyPy" -Recurse -Force -ErrorAction SilentlyContinue
           Get-PSDrive C,D -ErrorAction SilentlyContinue | Format-Table Name,Free
           exit 0
 
@@ -60,7 +63,7 @@ jobs:
           sed -i '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/${_Zi}//' "$PROGRAMFILES"/CMake/share/cmake*/Modules/Platform/Windows-MSVC.cmake
           # Point the About box source links at this repository (GPL source offer).
           sed -i "s#https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE#https://github.com/$GITHUB_REPOSITORY/blob/HEAD/LICENSE#; s#\"https://github.com/AyuGram/AyuGramDesktop\")),#\"https://github.com/$GITHUB_REPOSITORY\")),#" "$TBUILD/KarazGram/Telegram/SourceFiles/boxes/about_box.cpp"
-          echo "CACHE_KEY=2c1ca72b3f8971b3-v144" >> "$GITHUB_ENV"
+          echo "CACHE_KEY=v144-1" >> "$GITHUB_ENV"
 
       - name: MSVC environment
         uses: Eden-CI/msvc-dev-cmd@1bd71f95d6f3d1b2b3395b335cc63bcdc90cf223
@@ -95,7 +98,6 @@ jobs:
         timeout-minutes: 270
         run: |
           set CARGO_INCREMENTAL=0
-          set SKIP_DUMPSYMS=1
           call %TBUILD%\KarazGram\Telegram\build\prepare\win.bat silent
 
       - name: Shrink libraries before caching
@@ -126,6 +128,17 @@ jobs:
           path: ${{ env.TBUILD }}\Libraries
           key: libs-${{ env.CACHE_KEY }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Free space before compiling
+        shell: pwsh
+        run: |
+          # The caches are already saved, so tools only needed for libraries can go.
+          Remove-Item "$env:USERPROFILE\TBuild\ThirdParty\msys64" -Recurse -Force -ErrorAction SilentlyContinue
+          Get-PSDrive C | ForEach-Object { "C: free {0:N1} GB" -f ($_.Free/1GB) }
+          Get-ChildItem "$env:USERPROFILE\TBuild","$env:USERPROFILE\TBuild\ThirdParty","$env:USERPROFILE\TBuild\Libraries\win64" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+            $s = (Get-ChildItem $_.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+            "{0,7:N1} GB  {1}" -f ($s/1GB), $_.FullName
+          }
+
       - name: Build KarazGram (Release)
         run: |
           cd /d %TBUILD%\KarazGram\Telegram
@@ -137,13 +150,23 @@ jobs:
             -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
             -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
           if errorlevel 1 exit /b 1
-                    cmake --build ..\out --config Release --target Telegram --parallel
+          cmake --build ..\out --config Release --target Telegram --parallel
           if errorlevel 1 (
             echo First pass failed, retrying with low parallelism
             set _CL_=/MP1
             cmake --build ..\out --config Release --target Telegram --parallel 1
           )
           if errorlevel 1 exit /b 1
+
+      - name: Disk report after failure
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-PSDrive C | ForEach-Object { "C: free {0:N1} GB" -f ($_.Free/1GB) }
+          Get-ChildItem "$env:USERPROFILE\TBuild","$env:USERPROFILE\TBuild\KarazGram\out","$env:USERPROFILE\TBuild\KarazGram\out\Telegram" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+            $s = (Get-ChildItem $_.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+            "{0,7:N1} GB  {1}" -f ($s/1GB), $_.FullName
+          }
 
       - name: Package
         shell: pwsh
