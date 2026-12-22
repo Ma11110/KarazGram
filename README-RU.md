@@ -1,7 +1,3 @@
-# AyuGram
-
-![AyuGram Лого](.github/AyuGram.png) ![AyuChan](.github/AyuChan.png)
-
 [ [English](README.md)  | Русский ]
 
 ## Функции и Фишки
