@@ -1,7 +1,5 @@
 # KarazGram — كرزجرام
 
-عميل تيليجرام لسطح المكتب، نسخة معدّلة من [AyuGramDesktop](https://github.com/AyuGram/AyuGramDesktop) المبني على [Telegram Desktop](https://github.com/telegramdesktop/tdesktop).
-
 > شكراً لفريق أيروجرام (AyuGram) على الكود المصدري الرائع، هذا المشروع مفتوح المصدر ومبني على جهودهم.
 
 الرخصة: GPL-3.0 (انظر `LICENSE` و`LEGAL`). عند توزيع الملف التنفيذي يجب إتاحة كوده المصدري.
