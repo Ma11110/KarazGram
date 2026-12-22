@@ -137,7 +137,13 @@ jobs:
             -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
             -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
           if errorlevel 1 exit /b 1
-          cmake --build ..\out --config Release --target Telegram --parallel
+                    cmake --build ..\out --config Release --target Telegram --parallel
+          if errorlevel 1 (
+            echo First pass failed, retrying with low parallelism
+            set _CL_=/MP1
+            cmake --build ..\out --config Release --target Telegram --parallel 1
+          )
+          if errorlevel 1 exit /b 1
 
       - name: Package
         shell: pwsh
