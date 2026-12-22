@@ -133,7 +133,7 @@ jobs:
         run: |
           # The caches are already saved, so tools only needed for libraries can go.
           Remove-Item "$env:USERPROFILE\TBuild\ThirdParty\msys64" -Recurse -Force -ErrorAction SilentlyContinue
-          Get-PSDrive C | ForEach-Object { "C: free {0:N1} GB" -f ($_.Free/1GB) }
+          Get-PSDrive C,D | ForEach-Object { "{0}: free {1:N1} GB" -f $_.Name, ($_.Free/1GB) }
           Get-ChildItem "$env:USERPROFILE\TBuild","$env:USERPROFILE\TBuild\ThirdParty","$env:USERPROFILE\TBuild\Libraries\win64" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
             $s = (Get-ChildItem $_.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
             "{0,7:N1} GB  {1}" -f ($s/1GB), $_.FullName
@@ -141,6 +141,11 @@ jobs:
 
       - name: Build KarazGram (Release)
         run: |
+          rem C: has only ~40 GB free, D: ~220 GB. Keep paths (and library cache keys) as they are
+          rem and send only the compiler output to D:.
+          if not exist D:\KarazOut mkdir D:\KarazOut
+          mklink /j %TBUILD%\KarazGram\out D:\KarazOut
+          if errorlevel 1 exit /b 1
           cd /d %TBUILD%\KarazGram\Telegram
           call configure.bat x64 ^
             -D TDESKTOP_API_ID=%TDESKTOP_API_ID% ^
@@ -162,8 +167,8 @@ jobs:
         if: failure()
         shell: pwsh
         run: |
-          Get-PSDrive C | ForEach-Object { "C: free {0:N1} GB" -f ($_.Free/1GB) }
-          Get-ChildItem "$env:USERPROFILE\TBuild","$env:USERPROFILE\TBuild\KarazGram\out","$env:USERPROFILE\TBuild\KarazGram\out\Telegram" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+          Get-PSDrive C,D | ForEach-Object { "{0}: free {1:N1} GB" -f $_.Name, ($_.Free/1GB) }
+          Get-ChildItem "$env:USERPROFILE\TBuild","D:\KarazOut","D:\KarazOut\Telegram" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
             $s = (Get-ChildItem $_.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
             "{0,7:N1} GB  {1}" -f ($s/1GB), $_.FullName
           }
