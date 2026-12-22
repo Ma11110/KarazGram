@@ -1983,7 +1983,7 @@ version: 4
 """)
 
 stage('wallet-engine', """
-version: 4
+version: 5
 depends:patches/wallet-engine.patch
 win:
     SET "GIT_LFS_SKIP_SMUDGE=1"
@@ -1996,6 +1996,8 @@ win_mac:
     git fetch --depth=1 origin """ + walletEngineRevision + """
     git checkout FETCH_HEAD
     git apply ../patches/wallet-engine.patch
+win:
+    powershell -Command "(Get-Content Cargo.toml -Raw) -replace '=1[.]0[.]229','1.0.229' | Set-Content -NoNewline Cargo.toml"
 """)
 
 tinyasrRevision = 'e034289132667fa8e87dd8d474a4dc59d447b2dc'
