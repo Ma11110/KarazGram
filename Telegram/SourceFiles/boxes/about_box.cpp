@@ -51,7 +51,7 @@ rpl::producer<TextWithEntities> Text() {
 		lt_github_link,
 		rpl::single(tr::link(
 			"GitHub",
-			"https://github.com")),
+			"https://github.com/Ma11110/NairoGram")),
 		tr::marked);
 }
 

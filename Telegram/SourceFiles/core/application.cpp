@@ -1407,7 +1407,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 }
 
 QString Application::changelogLink() const {
-	return u"https://t.meNairoGramapp"_q;
+	return u"https://t.meapp"_q;
 }
 
 bool Application::openCustomUrl(

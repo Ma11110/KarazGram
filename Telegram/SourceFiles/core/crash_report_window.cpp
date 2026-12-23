@@ -497,7 +497,7 @@ LastCrashedWindow::LastCrashedWindow(
 	connect(&_saveReport, &QPushButton::clicked, [=] { saveReport(); });
 	_getApp.setText(u"GET THE LATEST VERSION OF NAIROGRAM DESKTOP"_q);
 	connect(&_getApp, &QPushButton::clicked, [=] {
-		QDesktopServices::openUrl(u"https://t.meNairoGramapp"_q);
+		QDesktopServices::openUrl(u"https://t.meapp"_q);
 	});
 
 	_send.setText(u"SEND CRASH REPORT"_q);
