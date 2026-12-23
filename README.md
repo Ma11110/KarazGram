@@ -1,4 +1,4 @@
-# KarazGram — كرزجرام
+# NairoGram — نايروجرام
 
 > شكراً لفريق أيروجرام (AyuGram) على الكود المصدري الرائع، هذا المشروع مفتوح المصدر ومبني على جهودهم.
 
@@ -13,17 +13,17 @@
 4. فك الضغط في مسار قصير (مثل `C:\K`) ثم ارفع بأوامر Git (رفع المتصفح لا يتحمل هذا العدد من الملفات):
 
 ```
-cd C:\K\KarazGram
+cd C:\K\NairoGram
 git init -b main
 git config core.autocrlf false
 git config core.longpaths true
 git add -A -f
-git commit -m "KarazGram"
-git remote add origin https://github.com/USERNAME/KarazGram.git
+git commit -m "NairoGram"
+git remote add origin https://github.com/USERNAME/NairoGram.git
 git push -u origin main
 ```
 5. يبدأ البناء تلقائياً من تبويب Actions. أول بناء يستغرق عدة ساعات. إن توقف بسبب المهلة اضغط **Re-run failed jobs** ليكمل من المخزن المؤقت.
-6. حمّل الناتج `KarazGram-Windows-x64` من صفحة التشغيل.
+6. حمّل الناتج `NairoGram-Windows-x64` من صفحة التشغيل.
 
 ملاحظة: الـ workflow لم يُجرَّب تشغيله بعد. إن فشل فأرسل سجل الخطوة الفاشلة.
 

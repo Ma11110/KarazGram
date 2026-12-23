@@ -26,9 +26,9 @@ const PROPERTYKEY pkey_AppUserModel_StartPinOption = { { 0x9F4C2855, 0x9F79, 0x4
 const PROPERTYKEY pkey_AppUserModel_ToastActivator = { { 0x9F4C2855, 0x9F79, 0x4B39, { 0xA8, 0xD0, 0xE1, 0xD4, 0x2D, 0xE1, 0xD5, 0xF3 } }, 26 };
 
 #ifdef OS_WIN_STORE
-const WCHAR AppUserModelIdBase[] = L"KarazGram.KarazGramDesktop.Store";
+const WCHAR AppUserModelIdBase[] = L"NairoGram.NairoGramDesktop.Store";
 #else // OS_WIN_STORE
-const WCHAR AppUserModelIdBase[] = L"KarazGram.KarazGramDesktop";
+const WCHAR AppUserModelIdBase[] = L"NairoGram.NairoGramDesktop";
 #endif // OS_WIN_STORE
 
 } // namespace
@@ -213,7 +213,7 @@ void CleanupShortcut() {
 		return;
 	}
 
-	QString path = systemShortcutPath() + u"KarazGram.lnk"_q;
+	QString path = systemShortcutPath() + u"NairoGram.lnk"_q;
 	std::wstring p = QDir::toNativeSeparators(path).toStdWString();
 
 	DWORD attributes = GetFileAttributes(p.c_str());
@@ -345,8 +345,8 @@ bool checkInstalled(QString path = {}) {
 		}
 	}
 
-	const auto installed = u"KarazGram Desktop/KarazGram.lnk"_q;
-	const auto old = u"KarazGram for Windows/KarazGram.lnk"_q;
+	const auto installed = u"NairoGram Desktop/NairoGram.lnk"_q;
+	const auto old = u"NairoGram for Windows/NairoGram.lnk"_q;
 	return validateShortcutAt(path + installed)
 		|| validateShortcutAt(path + old);
 }
@@ -358,7 +358,7 @@ bool ValidateShortcut() {
 	}
 
 	if (cAlphaVersion()) {
-		path += u"KarazGramAlpha.lnk"_q;
+		path += u"NairoGramAlpha.lnk"_q;
 		if (validateShortcutAt(path)) {
 			return true;
 		}
@@ -367,7 +367,7 @@ bool ValidateShortcut() {
 			return true;
 		}
 
-		path += u"KarazGram.lnk"_q;
+		path += u"NairoGram.lnk"_q;
 		if (validateShortcutAt(path)) {
 			return true;
 		}

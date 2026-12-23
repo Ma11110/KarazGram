@@ -60,7 +60,7 @@ rpl::producer<TextWithEntities> Text() {
 void AboutBox(
 		not_null<Ui::GenericBox*> box,
 		Window::SessionController *controller) {
-	box->setTitle(rpl::single(u"KarazGram Desktop"_q));
+	box->setTitle(rpl::single(u"NairoGram Desktop"_q));
 
 	auto layout = box->verticalLayout();
 
@@ -93,9 +93,9 @@ void AboutBox(
 
 	addText(Text());
 
-	// KarazGram: credits for the upstream project.
+	// NairoGram: credits for the upstream project.
 	addText(rpl::single(TextWithEntities{
-		u"KarazGram (كرزجرام)\n\n"
+		u"NairoGram (نايروجرام)\n\n"
 		u"شكراً لفريق أيروجرام (AyuGram) على الكود المصدري الرائع، "
 		u"هذا المشروع مفتوح المصدر ومبني على جهودهم."_q }));
 	addText(rpl::single(tr::link(

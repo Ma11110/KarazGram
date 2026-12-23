@@ -111,7 +111,7 @@ void AyuLanguage::loadCachedLanguage() {
 		auto error = QJsonParseError();
 		const auto doc = QJsonDocument::fromJson(data, &error);
 		if (error.error == QJsonParseError::NoError) {
-			LOG(("Loading cached KarazGram language: %1").arg(finalLangPackId));
+			LOG(("Loading cached NairoGram language: %1").arg(finalLangPackId));
 			applyLanguageJson(doc);
 		}
 	}
@@ -128,7 +128,7 @@ void AyuLanguage::saveCachedLanguage(
 	if (file.open(QIODevice::WriteOnly)) {
 		file.write(json);
 		file.close();
-		LOG(("Cached KarazGram language: %1").arg(langId));
+		LOG(("Cached NairoGram language: %1").arg(langId));
 	}
 }
 
@@ -178,13 +178,13 @@ void AyuLanguage::fetchFinished(not_null<QNetworkReply*> reply) {
 		&& !langPackId.isEmpty()
 		&& !langPackBaseId.isEmpty()
 		&& !_needFallback) {
-		LOG(("KarazGram Language not found! Fallback to main language: %1...")
+		LOG(("NairoGram Language not found! Fallback to main language: %1...")
 			.arg(langPackBaseId));
 		_needFallback = true;
 		fetchLanguage(QString(), langPackBaseId);
 		return;
 	} else if (reply->error() != QNetworkReply::NoError) {
-		LOG(("KarazGram Language network error: %1").arg(reply->error()));
+		LOG(("NairoGram Language network error: %1").arg(reply->error()));
 		return;
 	}
 
@@ -209,10 +209,10 @@ void AyuLanguage::applyLanguageJson(const QJsonDocument &doc) {
 			u"&amp;"_q,
 			u"&"_q);
 
-		// KarazGram: rename the app inside downloaded translations.
+		// NairoGram: rename the app inside downloaded translations.
 		val.replace(u"AyuGram"_q, Lang::GetInstance().id().startsWith(u"ar"_q)
-			? u"كرزجرام"_q
-			: u"KarazGram"_q);
+			? u"نايروجرام"_q
+			: u"NairoGram"_q);
 
 		if (key.endsWith(u"_Android"_q)) {
 			continue;

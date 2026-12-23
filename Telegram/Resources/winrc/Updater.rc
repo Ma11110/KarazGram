@@ -52,10 +52,10 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Radolyn Labs"
-            VALUE "FileDescription", "KarazGram Desktop Updater"
+            VALUE "FileDescription", "NairoGram Desktop Updater"
             VALUE "FileVersion", "7.5.1.0"
             VALUE "LegalCopyright", "Copyright (C) 2014-2026"
-            VALUE "ProductName", "KarazGram Desktop"
+            VALUE "ProductName", "NairoGram Desktop"
             VALUE "ProductVersion", "7.5.1.0"
         END
     END

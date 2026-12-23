@@ -19,9 +19,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // used in Updater.cpp and Setup.iss for Windows
 constexpr auto AppId = "{25F16113-804E-41FF-92DD-612A621CD324}"_cs;
-constexpr auto AppNameOld = "KarazGram for Windows"_cs;
-constexpr auto AppName = "KarazGram Desktop"_cs;
-constexpr auto AppFile = "KarazGram"_cs;
+constexpr auto AppNameOld = "NairoGram for Windows"_cs;
+constexpr auto AppName = "NairoGram Desktop"_cs;
+constexpr auto AppFile = "NairoGram"_cs;
 constexpr auto AppVersion = 7005001;
 constexpr auto AppVersionStr = "7.5.1";
 constexpr auto AppBetaVersion = false;

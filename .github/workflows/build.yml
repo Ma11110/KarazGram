@@ -1,4 +1,4 @@
-name: Build KarazGram (Windows x64 Release)
+name: Build NairoGram (Windows x64 Release)
 
 on:
   push:
@@ -52,17 +52,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          path: TBuild/KarazGram
+          path: TBuild/NairoGram
 
       - name: First set up
         shell: bash
         run: |
           git config --global core.longpaths true
-          git config --global user.email "ci@karazgram.invalid"
-          git config --global user.name "KarazGram CI"
+          git config --global user.email "ci@nairogram.invalid"
+          git config --global user.name "NairoGram CI"
           sed -i '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/${_Zi}//' "$PROGRAMFILES"/CMake/share/cmake*/Modules/Platform/Windows-MSVC.cmake
           # Point the About box source links at this repository (GPL source offer).
-          sed -i "s#https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE#https://github.com/$GITHUB_REPOSITORY/blob/HEAD/LICENSE#; s#\"https://github.com/AyuGram/AyuGramDesktop\")),#\"https://github.com/$GITHUB_REPOSITORY\")),#" "$TBUILD/KarazGram/Telegram/SourceFiles/boxes/about_box.cpp"
+          sed -i "s#https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE#https://github.com/$GITHUB_REPOSITORY/blob/HEAD/LICENSE#; s#\"https://github.com/AyuGram/AyuGramDesktop\")),#\"https://github.com/$GITHUB_REPOSITORY\")),#" "$TBUILD/NairoGram/Telegram/SourceFiles/boxes/about_box.cpp"
           echo "CACHE_KEY=v144-1" >> "$GITHUB_ENV"
 
       - name: MSVC environment
@@ -98,7 +98,7 @@ jobs:
         timeout-minutes: 270
         run: |
           set CARGO_INCREMENTAL=0
-          call %TBUILD%\KarazGram\Telegram\build\prepare\win.bat silent
+          call %TBUILD%\NairoGram\Telegram\build\prepare\win.bat silent
 
       - name: Shrink libraries before caching
         if: always() && steps.libs.outcome != 'skipped'
@@ -108,7 +108,7 @@ jobs:
         run: |
           LIBS="$TBUILD/Libraries/win64"
           if [ "$LIBS_OK" = "success" ]; then
-            bash "$TBUILD/KarazGram/Telegram/build/prune_libraries.sh" "$LIBS" tdesktop_rust/out -name '*.lib' -o -name '*.a' -o -name '*.exe' -o -name '*.h' -o -name '*.hpp' -o -name '*.inc' -o -name '*.cmake' -o -name '*.pc' -o -path '*/include/*' -o -path '*/objects-*' -o -path '*/cache_keys/*' -o -path '*/patches/*' -o -path '*/nv-codec-headers/*' -o -path '*/src/wallet_engine/*'
+            bash "$TBUILD/NairoGram/Telegram/build/prune_libraries.sh" "$LIBS" tdesktop_rust/out -name '*.lib' -o -name '*.a' -o -name '*.exe' -o -name '*.h' -o -name '*.hpp' -o -name '*.inc' -o -name '*.cmake' -o -name '*.pc' -o -path '*/include/*' -o -path '*/objects-*' -o -path '*/cache_keys/*' -o -path '*/patches/*' -o -path '*/nv-codec-headers/*' -o -path '*/src/wallet_engine/*'
           else
             find "$LIBS" -type f \( -name '*.obj' -o -name '*.pdb' -o -name '*.pch' \) ! -path '*/objects-*' -delete || true
           fi
@@ -139,14 +139,14 @@ jobs:
             "{0,7:N1} GB  {1}" -f ($s/1GB), $_.FullName
           }
 
-      - name: Build KarazGram (Release)
+      - name: Build NairoGram (Release)
         run: |
           rem C: has only ~40 GB free, D: ~220 GB. Keep paths (and library cache keys) as they are
           rem and send only the compiler output to D:.
-          if not exist D:\KarazOut mkdir D:\KarazOut
-          mklink /j %TBUILD%\KarazGram\out D:\KarazOut
+          if not exist D:\NairoOut mkdir D:\NairoOut
+          mklink /j %TBUILD%\NairoGram\out D:\NairoOut
           if errorlevel 1 exit /b 1
-          cd /d %TBUILD%\KarazGram\Telegram
+          cd /d %TBUILD%\NairoGram\Telegram
           call configure.bat x64 ^
             -D TDESKTOP_API_ID=%TDESKTOP_API_ID% ^
             -D TDESKTOP_API_HASH=%TDESKTOP_API_HASH% ^
@@ -168,7 +168,7 @@ jobs:
         shell: pwsh
         run: |
           Get-PSDrive C,D | ForEach-Object { "{0}: free {1:N1} GB" -f $_.Name, ($_.Free/1GB) }
-          Get-ChildItem "$env:USERPROFILE\TBuild","D:\KarazOut","D:\KarazOut\Telegram" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+          Get-ChildItem "$env:USERPROFILE\TBuild","D:\NairoOut","D:\NairoOut\Telegram" -Force -Directory -ErrorAction SilentlyContinue | ForEach-Object {
             $s = (Get-ChildItem $_.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
             "{0,7:N1} GB  {1}" -f ($s/1GB), $_.FullName
           }
@@ -176,9 +176,9 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          $src = "$env:TBUILD\KarazGram"
+          $src = "$env:TBUILD\NairoGram"
           New-Item -ItemType Directory artifact | Out-Null
-          Copy-Item "$src\out\Release\KarazGram.exe" artifact\ -ErrorAction Stop
+          Copy-Item "$src\out\Release\NairoGram.exe" artifact\ -ErrorAction Stop
           Copy-Item "$src\out\Release\*.dll" artifact\ -ErrorAction SilentlyContinue
           if (Test-Path "$src\out\Release\modules") { Copy-Item "$src\out\Release\modules" artifact\ -Recurse }
           Copy-Item "$src\LICENSE","$src\LEGAL" artifact\
@@ -186,6 +186,6 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          name: KarazGram-Windows-x64
+          name: NairoGram-Windows-x64
           path: artifact/
           if-no-files-found: error

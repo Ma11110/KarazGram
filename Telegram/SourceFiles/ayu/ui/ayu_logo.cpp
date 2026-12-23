@@ -103,7 +103,7 @@ void LoadIcons() {
 QString appIcoPath() {
 	const auto &settings = AyuSettings::getInstance();
 	return cWorkingDir()
-		+ u"tdata/KarazGram-"_q
+		+ u"tdata/NairoGram-"_q
 		+ settings.appIcon()
 		+ u".ico"_q;
 }

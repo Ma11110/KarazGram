@@ -4517,7 +4517,7 @@ void HistoryItem::setAyuHint(const QString &hint) {
 		history()->owner().requestItemViewRefresh(this);
 		history()->owner().requestItemResize(this);
 	} catch (...) {
-		DEBUG_LOG(("KarazGram: crash in setting hint"));
+		DEBUG_LOG(("NairoGram: crash in setting hint"));
 	}
 }
 

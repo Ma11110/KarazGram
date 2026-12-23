@@ -351,7 +351,7 @@ void FilterUtils::publishFilters() {
 	};
 	append(u"content"_q, exported.toUtf8());
 	append(u"syntax"_q, "json");
-	append(u"title"_q, "KarazGram Filters");
+	append(u"title"_q, "NairoGram Filters");
 
 	const auto request = QNetworkRequest(QUrl(u"https://dpaste.com/api/v2/"_q));
 

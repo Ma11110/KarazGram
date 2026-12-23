@@ -533,7 +533,7 @@ bool UiIntegration::handleUrlClick(
 	}
 
 	if (AyuUrlHandlers::IsUnsafeExternalUrl(url)) {
-		LOG(("KarazGram: Blocked opening unsafe url: %1").arg(url));
+		LOG(("NairoGram: Blocked opening unsafe url: %1").arg(url));
 		return true;
 	}
 

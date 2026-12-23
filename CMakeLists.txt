@@ -19,7 +19,7 @@ endif()
 project(Telegram
     LANGUAGES C CXX
     VERSION ${desktop_app_version_cmake}
-    DESCRIPTION "KarazGram Desktop"
+    DESCRIPTION "NairoGram Desktop"
     HOMEPAGE_URL "https://ayugram.one"
 )
 

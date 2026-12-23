@@ -6,7 +6,7 @@
 
 option(TDESKTOP_API_TEST "Use test API credentials." OFF)
 option(TDESKTOP_BUILD_UPDATE_TESTS "Build the focused update verification test." OFF)
-# ===== KarazGram: Telegram API credentials =====
+# ===== NairoGram: Telegram API credentials =====
 # Do NOT write your keys into this file (the source is public).
 # 1) Get api_id / api_hash from https://my.telegram.org -> "API development tools".
 # 2) GitHub builds: repository Settings -> Secrets and variables -> Actions, add

@@ -74,7 +74,7 @@ void RunOnce() {
 					)).send();
 					state[id] = false;
 
-					DEBUG_LOG(("[KarazGram] Sent offline for account with id %1").arg(id));
+					DEBUG_LOG(("[NairoGram] Sent offline for account with id %1").arg(id));
 				}
 			}
 		}
