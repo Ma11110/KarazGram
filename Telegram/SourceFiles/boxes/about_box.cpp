@@ -96,8 +96,8 @@ void AboutBox(
 	// NairoGram: credits for the upstream project.
 	addText(rpl::single(TextWithEntities{
 		u"NairoGram (نايروجرام)\n\n"
-		u"شكراً لفريق أيروجرام (AyuGram) على الكود المصدري الرائع، "
-		u"هذا المشروع مفتوح المصدر ومبني على جهودهم."_q }));
+		u"مبني على Telegram Desktop الرسمي، "
+		u"ويتضمن كود AyuGram (GPL-3.0)."_q }));
 	addText(rpl::single(tr::link(
 		"AyuGram Desktop",
 		"https://github.com/AyuGram/AyuGramDesktop")));
