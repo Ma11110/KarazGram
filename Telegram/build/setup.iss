@@ -1,7 +1,7 @@
 #define MyAppShortName "NairoGram"
 #define MyAppName "NairoGram Desktop"
-#define MyAppPublisher "Radolyn Labs"
-#define MyAppURL "https://github.com/AyuGram"
+#define MyAppPublisher "NairoGram"
+#define MyAppURL "https://github.com"
 #define MyAppExeName "NairoGram.exe"
 #define MyAppId "25F16113-804E-41FF-92DD-612A621CD324"
 #define CurrentYear GetDateTimeString('yyyy','','')

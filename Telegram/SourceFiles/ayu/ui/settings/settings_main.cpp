@@ -147,10 +147,10 @@ void BuildLinks(SectionBuilder &builder) {
 		.id = u"ayu/channel"_q,
 		.title = tr::ayu_LinksChannel(),
 		.icon = { &st::menuIconChannel },
-		.label = rpl::single(u"@ayugram"_q),
+		.label = rpl::single(u"@NairoGram"_q),
 		.onClick = [=] {
 			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = u"ayugram"_q,
+				.usernameOrId = u"NairoGram"_q,
 			});
 		},
 	});
@@ -158,31 +158,11 @@ void BuildLinks(SectionBuilder &builder) {
 		.id = u"ayu/chat"_q,
 		.title = tr::ayu_LinksChats(),
 		.icon = { &st::menuIconChats },
-		.label = rpl::single(u"@ayugramchat"_q),
+		.label = rpl::single(u"@NairoGramapp"_q),
 		.onClick = [=] {
 			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = u"ayugramchat"_q,
+				.usernameOrId = u"NairoGramapp"_q,
 			});
-		},
-	});
-	builder.addButton({
-		.id = u"ayu/crowdin"_q,
-		.title = tr::ayu_LinksTranslate(),
-		.icon = { &st::menuIconTranslate },
-		.label = rpl::single(u"Crowdin"_q),
-		.onClick = [=] {
-			QDesktopServices::openUrl(
-				QUrl(u"https://translate.ayugram.one"_q));
-		},
-	});
-	builder.addButton({
-		.id = u"ayu/website"_q,
-		.title = tr::ayu_LinksDocumentation(),
-		.icon = { &st::menuIconIpAddress },
-		.label = rpl::single(u"docs.ayugram.one"_q),
-		.onClick = [=] {
-			QDesktopServices::openUrl(
-				QUrl(u"https://docs.ayugram.one"_q));
 		},
 	});
 

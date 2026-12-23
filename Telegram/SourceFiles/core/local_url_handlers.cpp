@@ -1988,11 +1988,11 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 			AyuUrlHandlers::ResolveChat
 		},
 		{
-			u"^ayusettings/?\\?(.+)(#|$)"_q,
+			u"^nairosettings/?\\?(.+)(#|$)"_q,
 			AyuUrlHandlers::HandleAyuSettings
 		},
 		{
-			u"^ayusettings/?$"_q,
+			u"^nairosettings/?$"_q,
 			AyuUrlHandlers::HandleAyuSettings
 		},
 		{

@@ -53,10 +53,6 @@ void InitWorker() {
 	AyuWorker::initialize();
 }
 
-void InitRCManager() {
-	RCManager::getInstance().start();
-}
-
 void InitTranslator() {
 	Ayu::Translator::TranslateManager::init();
 }
@@ -76,7 +72,6 @@ void init() {
 	InitUiSettings();
 	InitIcon();
 	InitWorker();
-	InitRCManager();
 	InitTranslator();
 }
 

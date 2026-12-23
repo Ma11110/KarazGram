@@ -3,7 +3,7 @@ Name=NairoGram Desktop
 Comment=Desktop version of NairoGram - ToS breaking Telegram client
 TryExec=NairoGram
 Exec=env DESKTOPINTEGRATION=1 NairoGram -- %U
-Icon=com.ayugram.desktop
+Icon=com.nairogram.desktop
 Terminal=false
 StartupWMClass=NairoGram
 Type=Application

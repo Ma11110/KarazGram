@@ -61,8 +61,6 @@ jobs:
           git config --global user.email "ci@nairogram.invalid"
           git config --global user.name "NairoGram CI"
           sed -i '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/${_Zi}//' "$PROGRAMFILES"/CMake/share/cmake*/Modules/Platform/Windows-MSVC.cmake
-          # Point the About box source links at this repository (GPL source offer).
-          sed -i "s#https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE#https://github.com/$GITHUB_REPOSITORY/blob/HEAD/LICENSE#; s#\"https://github.com/AyuGram/AyuGramDesktop\")),#\"https://github.com/$GITHUB_REPOSITORY\")),#" "$TBUILD/NairoGram/Telegram/SourceFiles/boxes/about_box.cpp"
           echo "CACHE_KEY=v144-1" >> "$GITHUB_ENV"
 
       - name: MSVC environment

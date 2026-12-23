@@ -233,7 +233,7 @@ void BuildReduceNetworkActivity(
 						u"tg://settings/advanced?highlight=advanced/auto_update"_q)),
 					lt_translator,
 					tr::ayu_ReduceNetworkActivityTranslator(tr::url(
-						u"tg://ayusettings?s=translationProvider"_q)),
+						u"tg://nairosettings?s=translationProvider"_q)),
 					tr::marked));
 		}, [](const SearchContext &) {
 		});

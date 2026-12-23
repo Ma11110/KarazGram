@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "storage/localstorage.h"
+#include "core/nairo_update.h"
 
 #include "base/platform/base_platform_info.h"
 #include "base/random.h"
@@ -555,14 +556,7 @@ const QString &readAutoupdatePrefixRaw() {
 	if (!result.isEmpty()) {
 		return result;
 	}
-	QFile f(autoupdatePrefixFile());
-	if (f.open(QIODevice::ReadOnly)) {
-		const auto value = QString::fromUtf8(f.readAll());
-		if (!value.isEmpty()) {
-			return AutoupdatePrefix(value);
-		}
-	}
-	return AutoupdatePrefix("https://update.ayugram.one/");
+	return AutoupdatePrefix(QString::fromLatin1(NairoGram::kUpdateUrl));
 }
 
 void writeAutoupdatePrefix(const QString &prefix) {

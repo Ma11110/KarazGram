@@ -82,8 +82,8 @@ const auto kUsernameResolverEmpty
 constexpr auto kRegDateBotId = 8083294286LL;
 const auto kRegDateBotUsername = u"exteraAuthBot"_q;
 
-constexpr auto kRegDateBotFallbackId = 6247153446LL;
-const auto kRegDateBotFallbackUsername = u"ayugrambot"_q;
+constexpr auto kRegDateBotFallbackId = kRegDateBotId;
+const auto kRegDateBotFallbackUsername = kRegDateBotUsername;
 
 const auto kZalgoPattern = u"\\p{Mn}{3,}"
 	u"|[\\x{202A}-\\x{202E}\\x{2066}-\\x{2069}\\x{200E}\\x{200F}\\x{061C}]"_q;

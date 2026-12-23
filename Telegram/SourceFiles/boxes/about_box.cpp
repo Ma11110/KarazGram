@@ -47,11 +47,11 @@ rpl::producer<TextWithEntities> Text() {
 		lt_gpl_link,
 		rpl::single(tr::link(
 			"GNU GPL",
-			"https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE")),
+			"https://github.com/blob/main/LICENSE")),
 		lt_github_link,
 		rpl::single(tr::link(
 			"GitHub",
-			"https://github.com/AyuGram/AyuGramDesktop")),
+			"https://github.com")),
 		tr::marked);
 }
 
@@ -92,15 +92,6 @@ void AboutBox(
 	};
 
 	addText(Text());
-
-	// NairoGram: credits for the upstream project.
-	addText(rpl::single(TextWithEntities{
-		u"NairoGram (نايروجرام)\n\n"
-		u"مبني على Telegram Desktop الرسمي، "
-		u"ويتضمن كود AyuGram (GPL-3.0)."_q }));
-	addText(rpl::single(tr::link(
-		"AyuGram Desktop",
-		"https://github.com/AyuGram/AyuGramDesktop")));
 
 	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
 
